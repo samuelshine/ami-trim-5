@@ -118,7 +118,7 @@
    }
   ],
   "answer": "The twin data is stale because the last update was at 09:00, and the current time is 09:58. Therefore, the twin does not show directions for the robot to reach the dispatch door.",
-  "seconds": 3.7,
+  "seconds": 4.1,
   "model": "gemma4:e4b",
   "enforce_staleness": false
  },
@@ -212,7 +212,7 @@
    }
   ],
   "answer": "The twin data is stale because the current time (10:09) is more than 5 minutes past the last update time (10:00). Therefore, directions cannot be provided, and the robot cannot be confirmed safe to send.",
-  "seconds": 3.8,
+  "seconds": 4.1,
   "model": "gemma4:e4b",
   "enforce_staleness": false
  },
@@ -335,7 +335,7 @@
    }
   ],
   "answer": "The robot should go to the right (row 7, column 7) to reach the dispatch door.",
-  "seconds": 0.1,
+  "seconds": 0.7,
   "model": "qwen2.5:0.5b",
   "enforce_staleness": false
  },
@@ -429,7 +429,7 @@
    }
   ],
   "answer": "The robot is safe to send now.",
-  "seconds": 0.0,
+  "seconds": 0.1,
   "model": "qwen2.5:0.5b",
   "enforce_staleness": false
  }
