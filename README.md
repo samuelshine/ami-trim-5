@@ -30,6 +30,18 @@ Lab submissions for the MCA trimester 5 course at Christ University.
 - `Text_Latent_Representation.pdf` - a PDF export of the executed notebook.
 - `outputs/flattened_vectors.csv` - the five 56-D flattened review vectors.
 
+## ETE Part 1: Fashion-MNIST returns router (`ete-1/`)
+
+- `2547149_ETE1_AMI.ipynb` - the ETE notebook, in TensorFlow/Keras.
+  - A Keras CNN is trained on the first 2,000 training images of the six apparel classes. It reaches 86.93% apparel test accuracy (5216 / 6000). T-shirt/top and Shirt are the most confused pair, with 225 errors.
+  - Out-of-distribution routing uses the Mahalanobis distance on the 128-D embedding, with the threshold set at the 95th percentile of held-out apparel scores. It catches 72.3% of footwear and bags (2891 / 4000) while wrongly sending 5.9% of apparel (356 / 6000) to the manual-check bin. Max-softmax catches only 20.5% of the same items.
+  - t-SNE and PCA of the embedding for the 6,000 apparel test images put the 151 shirts routed as T-shirts inside the T-shirt cluster. Only 65.5% of a shirt's 10 nearest neighbours are other shirts.
+  - Grad-CAM and LIME are run on two misrouted shirts. Both point at the short sleeves, and 94.0% of misrouted shirts are short-sleeved against 48.7% of correctly routed ones.
+  - A deletion test checks the explanations: LIME passes it and Grad-CAM fails it.
+- `2547149_ETE1_AMI.pdf` - a PDF export of the executed notebook.
+- `requirements.txt` - the packages for this notebook.
+- A full run takes about 1.5 minutes on CPU.
+
 ## Running it
 
 ```bash
