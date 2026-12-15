@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twin operator assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <span class="mark">❄</span>
+      <div><strong>Twin operator</strong><small>cold-storage floor · local model</small></div>
+    </div>
+
+    <section>
+      <h2>Clock</h2>
+      <label>Current time <input id="now" type="time" value="10:02"></label>
+      <label>Twin last updated <input id="upd" type="time" value="10:00"></label>
+    </section>
+
+    <section>
+      <h2>Brief queries</h2>
+      <div id="presets" class="presets"></div>
+    </section>
+
+    <section>
+      <h2>Model</h2>
+      <select id="model"></select>
+      <label class="toggle"><input id="enforce" type="checkbox" checked>
+        <span>Python enforces staleness</span></label>
+      <p class="hint" id="enforce-hint">Route is withheld in code when data is over 5 min old.</p>
+    </section>
+    <p class="err" id="setup-err" hidden></p>
+  </aside>
+
+  <main>
+    <header class="status" id="status">
+      <div class="chip" id="chip-age"><span>Data age</span><b>–</b></div>
+      <div class="chip" id="chip-fresh"><span>Twin data</span><b>–</b></div>
+      <div class="chip" id="chip-dispatch"><span>Robot dispatch</span><b>–</b></div>
+      <div class="chip" id="chip-layout"><span>Door</span><b>–</b></div>
+    </header>
+
+    <div class="grid2">
+      <section class="card">
+        <h3>Floor as the twin shows it</h3>
+        <svg id="floor" viewBox="0 0 320 320" role="img" aria-label="8 by 8 floor grid"></svg>
+        <p class="legend"><i class="k s"></i>loading bay <i class="k h"></i>drain hole
+          <i class="k g"></i>dispatch door <i class="k r"></i>learned route</p>
+        <p class="route" id="route-text"></p>
+      </section>
+
+      <section class="card ask">
+        <h3>Ask the assistant</h3>
+        <textarea id="question" rows="2">Which way should the robot go to reach the dispatch door?</textarea>
+        <button id="ask">Ask</button>
+        <div class="answer" id="answer"><span class="muted">The answer appears here.</span></div>
+        <p class="meta" id="meta"></p>
+        <h4>Robot log</h4>
+        <ul class="log" id="log"></ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <details id="prompt-box" open>
+        <summary>Prompt sent to the model</summary>
+        <div class="prompt">
+          <div><h4>System</h4><pre id="sys"></pre></div>
+          <div><h4>User (twin state built by Python)</h4><pre id="usr"></pre></div>
+        </div>
+      </details>
+    </section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
