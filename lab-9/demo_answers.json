@@ -1,0 +1,14 @@
+{
+  "note": "Answers typed during the screenshot run. Written after a dry run with seed 7 on gemma4:e4b, against Lab 7's printed outputs. Q2 is deliberately vague; Q5 is skipped.",
+  "answers": [
+    "Because the reference Grad-CAM library, pytorch-grad-cam, is written in PyTorch, so I could check my own version against it on the same model.",
+    "To get a baseline value.",
+    "Min-max scaling puts every heatmap in the 0 to 1 range so maps for different classes are comparable and can be overlaid; the asserts check min 0 and max 1.",
+    "A uniform map puts 0.214 of its mass in the dog box just from the box's area, so 0.631 means Grad-CAM puts about three times more evidence on the dog than chance.",
+    "",
+    "AlexNet's last conv layer has 256 channels, and the 224 by 224 input shrinks to 13 by 13 after its strides and pooling, against VGG-16's 512 by 14 by 14."
+  ],
+  "good": 3,
+  "weak": 1,
+  "ask": "Which layer did Grad-CAM use for VGG-16, and why that layer?"
+}

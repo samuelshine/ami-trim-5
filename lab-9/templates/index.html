@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viva Examiner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2213%22 ry=%2211%22 fill=%22none%22 stroke=%22%23B3121F%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail" aria-label="Exam setup">
+    <h1 class="brand">Viva Examiner</h1>
+    <p class="brand-note">Runs on this laptop through Ollama. Nothing goes online.</p>
+
+    <label class="field">
+      <span>Examiner model</span>
+      <select id="model" aria-describedby="model-note"></select>
+    </label>
+    <p class="hint" id="model-note">Tiny models reply in a second but mark close to random. Size alone did not predict grading quality.</p>
+
+    <div class="field">
+      <span>Lab notebook</span>
+      <label class="upload" id="drop">
+        <input type="file" id="file" accept=".ipynb">
+        <span id="file-label">Choose an .ipynb file</span>
+      </label>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Mode">
+      <button role="tab" id="tab-viva" aria-selected="true">Viva</button>
+      <button role="tab" id="tab-ask" aria-selected="false">Ask the notebook</button>
+    </div>
+
+    <ol class="plan" id="plan" aria-label="Questions"></ol>
+    <button class="ghost" id="finish" hidden>Show marks sheet</button>
+  </aside>
+
+  <main class="desk">
+    <article class="booklet" id="booklet" aria-live="polite">
+      <header class="booklet-head">
+        <div>
+          <p class="nb-title" id="nb-title">No notebook yet</p>
+          <p class="nb-file" id="nb-file">Upload a lab notebook to begin.</p>
+        </div>
+        <p class="nb-model" id="nb-model"></p>
+      </header>
+
+      <section id="viva" class="pane">
+        <div class="empty" id="empty">
+          <p>The examiner reads your notebook, asks six questions from different parts of it, and marks each answer out of ten.</p>
+          <p>Each mark cites the cells it was checked against, so you can go back and read them.</p>
+        </div>
+        <div id="entries"></div>
+      </section>
+
+      <section id="ask" class="pane" hidden>
+        <div id="chat"></div>
+        <form class="ask-form" id="ask-form">
+          <label for="ask-input" class="sr">Question about the notebook</label>
+          <textarea id="ask-input" rows="2" placeholder="Ask anything about this notebook, e.g. which layer gave the sharpest heatmap?"></textarea>
+          <button type="submit" class="ink" id="ask-btn">Ask</button>
+        </form>
+      </section>
+    </article>
+  </main>
+</div>
+
+<template id="entry-tpl">
+  <div class="entry">
+    <div class="margin">
+      <span class="qno"></span>
+      <svg class="mark" viewBox="0 0 90 70" aria-hidden="true" hidden>
+        <path d="M46 6 C18 4 5 20 7 37 C9 56 30 66 50 63 C72 60 86 46 83 28 C80 12 62 4 40 8"/>
+      </svg>
+      <span class="score" hidden></span>
+    </div>
+    <div class="body">
+      <p class="cite"></p>
+      <p class="question"></p>
+      <p class="status" role="status"></p>
+      <label class="sr">Your answer</label>
+      <textarea class="answer" rows="4" placeholder="Write your answer as you would say it in the viva." hidden></textarea>
+      <div class="actions" hidden>
+        <button class="ink submit">Submit answer</button>
+        <button class="ghost skip">Skip</button>
+      </div>
+      <div class="remarks" hidden>
+        <p class="verdict"></p>
+        <dl>
+          <dt>Got right</dt><dd class="got"></dd>
+          <dt>Missed</dt><dd class="missed"></dd>
+          <dt>Model answer</dt><dd class="model-answer"></dd>
+        </dl>
+        <p class="timing"></p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
